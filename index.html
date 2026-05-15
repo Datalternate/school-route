@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>SmartBus Route</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- App Container -->
+    <div id="app" class="app">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <h1 class="logo">🚌 SmartBus</h1>
+            </div>
+            <div class="header-right">
+                <span id="user-name" class="user-name">Driver</span>
+                <button id="logout-btn" class="btn btn-secondary">Logout</button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main">
+            <!-- Login Screen -->
+            <section id="login-screen" class="screen active">
+                <div class="container auth-container">
+                    <div class="auth-box">
+                        <h2>🚌 SmartBus Route</h2>
+                        <p>School Transit Management System</p>
+
+                        <form id="login-form" class="form">
+                            <div class="form-group">
+                                <label for="email">Email</label>
+                                <input 
+                                    type="email" 
+                                    id="email" 
+                                    name="email" 
+                                    placeholder="driver@school.com" 
+                                    required
+                                >
+                            </div>
+
+                            <div class="form-group">
+                                <label for="password">Password</label>
+                                <input 
+                                    type="password" 
+                                    id="password" 
+                                    name="password" 
+                                    placeholder="••••••••" 
+                                    required
+                                >
+                            </div>
+
+                            <div class="form-group">
+                                <label for="role">Role</label>
+                                <select id="role" name="role" required>
+                                    <option value="driver">Driver</option>
+                                    <option value="admin">Administrator</option>
+                                </select>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-full">
+                                Sign In
+                            </button>
+                        </form>
+
+                        <p class="demo-hint">Demo: Use any email/password</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Driver Screen -->
+            <section id="driver-screen" class="screen">
+                <div class="container">
+                    <!-- Navigation Tabs -->
+                    <nav class="nav-tabs">
+                        <button class="nav-tab active" data-tab="route">🗺️ Route</button>
+                        <button class="nav-tab" data-tab="students">👥 Students</button>
+                        <button class="nav-tab" data-tab="transactions">📋 Transactions</button>
+                        <button class="nav-tab" data-tab="settings">⚙️ Settings</button>
+                    </nav>
+
+                    <!-- Route Tab -->
+                    <div id="route-tab" class="tab-content active">
+                        <div class="card">
+                            <h3>Current Route</h3>
+                            <div class="route-info">
+                                <p><strong>Route:</strong> <span id="route-name">Route 1</span></p>
+                                <p><strong>Distance:</strong> <span id="route-distance">24.5 km</span></p>
+                                <p><strong>Terrain Cost:</strong> <span id="route-cost">45.23</span></p>
+                                <p><strong>Total Students:</strong> <span id="student-count">21</span></p>
+                                <p><strong>Status:</strong> <span id="route-status" class="status active">Active</span></p>
+                            </div>
+
+                            <button id="start-route-btn" class="btn btn-primary">
+                                Start Route
+                            </button>
+                            <button id="end-route-btn" class="btn btn-secondary" style="display:none;">
+                                End Route
+                            </button>
+
+                            <!-- Map placeholder -->
+                            <div id="map-container" class="map-container">
+                                <div class="map-placeholder">
+                                    <p>📍 Map will appear here</p>
+                                    <p class="small">GPS Tracking • Terrain Visualization</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Students Tab -->
+                    <div id="students-tab" class="tab-content">
+                        <div class="card">
+                            <h3>Nearby Students</h3>
+                            <div id="nearby-students" class="students-list">
+                                <!-- Populated by JavaScript -->
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <h3>All Route Students</h3>
+                            <div id="all-students" class="students-list">
+                                <!-- Populated by JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Transactions Tab -->
+                    <div id="transactions-tab" class="tab-content">
+                        <div class="card">
+                            <h3>Log Transaction</h3>
+                            <div class="form-group">
+                                <label for="student-select">Student</label>
+                                <select id="student-select">
+                                    <option value="">Select a student</option>
+                                </select>
+                            </div>
+
+                            <div class="button-group">
+                                <button class="btn btn-success" data-transaction="BOARDED">
+                                    ✓ Boarded
+                                </button>
+                                <button class="btn btn-warning" data-transaction="NO_SHOW">
+                                    ✗ No Show
+                                </button>
+                                <button class="btn btn-danger" data-transaction="SKIPPED">
+                                    ⊘ Skipped
+                                </button>
+                            </div>
+
+                            <hr>
+
+                            <h4>Pending Transactions</h4>
+                            <div id="pending-transactions" class="transactions-list">
+                                <!-- Populated by JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Settings Tab -->
+                    <div id="settings-tab" class="tab-content">
+                        <div class="card">
+                            <h3>Driver Settings</h3>
+                            
+                            <div class="setting-item">
+                                <label>
+                                    <input type="checkbox" id="gps-tracking" checked>
+                                    GPS Tracking (5m/10s filter)
+                                </label>
+                            </div>
+
+                            <div class="setting-item">
+                                <label>
+                                    <input type="checkbox" id="notifications" checked>
+                                    Enable Notifications
+                                </label>
+                            </div>
+
+                            <div class="setting-item">
+                                <label>
+                                    <input type="checkbox" id="offline-mode" checked>
+                                    Offline Mode
+                                </label>
+                            </div>
+
+                            <hr>
+
+                            <h4>Sync Status</h4>
+                            <div id="sync-status" class="sync-info">
+                                <p>📡 Connected</p>
+                                <p>✓ <span id="synced-count">0</span> Transactions Synced</p>
+                                <p>⏳ <span id="pending-count">0</span> Pending</p>
+                            </div>
+
+                            <button id="manual-sync-btn" class="btn btn-primary">
+                                Manual Sync
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Admin Screen -->
+            <section id="admin-screen" class="screen">
+                <div class="container">
+                    <!-- Admin Navigation -->
+                    <nav class="nav-tabs">
+                        <button class="nav-tab active" data-tab="routes">🗺️ Routes</button>
+                        <button class="nav-tab" data-tab="students-admin">👥 Students</button>
+                        <button class="nav-tab" data-tab="analytics">📊 Analytics</button>
+                        <button class="nav-tab" data-tab="settings-admin">⚙️ Settings</button>
+                    </nav>
+
+                    <!-- Routes Tab -->
+                    <div id="routes-tab" class="tab-content active">
+                        <div class="card">
+                            <h3>Route Optimization</h3>
+                            
+                            <div class="form-group">
+                                <label for="route-select">Select Route</label>
+                                <select id="route-select">
+                                    <option value="">All Routes</option>
+                                </select>
+                            </div>
+
+                            <button id="optimize-route-btn" class="btn btn-primary">
+                                🔄 Optimize Route
+                            </button>
+
+                            <hr>
+
+                            <div id="routes-list" class="routes-list">
+                                <!-- Populated by JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Students Tab (Admin) -->
+                    <div id="students-admin-tab" class="tab-content">
+                        <div class="card">
+                            <h3>Manage Students</h3>
+                            
+                            <div class="form-group">
+                                <input 
+                                    type="text" 
+                                    id="student-search" 
+                                    placeholder="Search students..."
+                                    class="search-input"
+                                >
+                            </div>
+
+                            <div id="admin-students-list" class="students-list">
+                                <!-- Populated by JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Analytics Tab -->
+                    <div id="analytics-tab" class="tab-content">
+                        <div class="card">
+                            <h3>Route Analytics</h3>
+                            
+                            <div class="stats-grid">
+                                <div class="stat-box">
+                                    <div class="stat-value" id="total-routes">0</div>
+                                    <div class="stat-label">Total Routes</div>
+                                </div>
+                                <div class="stat-box">
+                                    <div class="stat-value" id="active-routes">0</div>
+                                    <div class="stat-label">Active Now</div>
+                                </div>
+                                <div class="stat-box">
+                                    <div class="stat-value" id="total-students-stat">0</div>
+                                    <div class="stat-label">Students</div>
+                                </div>
+                                <div class="stat-box">
+                                    <div class="stat-value" id="avg-cost">0</div>
+                                    <div class="stat-label">Avg Cost/Route</div>
+                                </div>
+                            </div>
+
+                            <hr>
+
+                            <h4>Terrain Distribution</h4>
+                            <div id="terrain-chart" class="chart">
+                                <!-- Chart will be rendered here -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Settings Tab (Admin) -->
+                    <div id="settings-admin-tab" class="tab-content">
+                        <div class="card">
+                            <h3>System Settings</h3>
+                            
+                            <div class="form-group">
+                                <label for="terrain-cost">Terrain Cost Multiplier</label>
+                                <select id="terrain-cost">
+                                    <option value="tarmac">TARMAC (1.0)</option>
+                                    <option value="paved_chunks">PAVED_CHUNKS (1.4)</option>
+                                    <option value="murram_good">MURRAM_GOOD (1.8)</option>
+                                    <option value="earth_rough">EARTH_ROUGH (2.5)</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="geofence-radius">Geofence Radius (meters)</label>
+                                <input 
+                                    type="number" 
+                                    id="geofence-radius" 
+                                    value="15" 
+                                    min="5"
+                                    max="100"
+                                >
+                            </div>
+
+                            <button class="btn btn-primary">Save Settings</button>
+
+                            <hr>
+
+                            <h4>System Status</h4>
+                            <div id="system-status" class="system-info">
+                                <p>✅ Backend: Connected</p>
+                                <p>✅ Database: Connected</p>
+                                <p>✅ GPS: Active</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Offline Indicator -->
+        <div id="offline-indicator" class="offline-indicator" style="display:none;">
+            📡 Offline - Changes will sync when connected
+        </div>
+
+        <!-- Notification Toast -->
+        <div id="notification" class="notification"></div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="config.js"></script>
+    <script src="db.js"></script>
+    <script src="api.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

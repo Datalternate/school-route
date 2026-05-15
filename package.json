@@ -1,0 +1,33 @@
+{
+  "name": "smartbus-web",
+  "version": "1.0.0",
+  "description": "SmartBus Route - Web Application (Driver + Admin)",
+  "main": "index.html",
+  "scripts": {
+    "start": "python3 -m http.server 8000",
+    "serve": "npx http-server -p 8000",
+    "dev": "python3 -m http.server 8000 --bind 0.0.0.0",
+    "build": "echo 'Web app is already built (vanilla HTML/CSS/JS)'",
+    "minify": "npm run minify:css && npm run minify:js",
+    "minify:css": "npx csso styles.css -o styles.min.css",
+    "minify:js": "npx terser app.js api.js db.js config.js -o dist/app.min.js",
+    "docker:build": "docker build -t smartbus-web .",
+    "docker:run": "docker run -p 8000:80 smartbus-web"
+  },
+  "keywords": [
+    "smartbus",
+    "school-transit",
+    "routing",
+    "gps",
+    "offline-first",
+    "saas"
+  ],
+  "author": "SmartBus Team",
+  "license": "MIT",
+  "devDependencies": {
+    "csso": "^4.2.0",
+    "terser": "^5.10.0",
+    "http-server": "^14.1.1"
+  },
+  "dependencies": {}
+}
